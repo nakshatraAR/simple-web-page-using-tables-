@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Classroom Cleanliness Poster</title>
+  <style>
+    :root{
+      --bg:#fffef9;
+      --ink:#102a43;
+      --accent:#2bb673;      /* green */
+      --accent-2:#00a3ff;    /* blue */
+      --accent-3:#ffb703;    /* amber */
+      --accent-4:#ef476f;    /* pink/red */
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:linear-gradient(135deg, rgba(43,182,115,.07), rgba(0,163,255,.07)) fixed, var(--bg);
+      color:var(--ink);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      display:grid;
+      place-items:center;
+      padding:24px;
+    }
+
+    .poster{
+      width:min(900px, 95vw);
+      aspect-ratio: 1/1.414; /* ~A series */
+      background:white;
+      border-radius:28px;
+      padding:40px 36px;
+      box-shadow:0 20px 60px rgba(16,42,67,.15);
+      border:8px solid #e9f5ee;
+      position:relative;
+      overflow:hidden;
+    }
+
+    /* Decorative corners */
+    .corner{
+      position:absolute; width:160px; height:160px; opacity:.18; filter:blur(.2px);
+    }
+    .c1{top:-40px; left:-40px; background:radial-gradient(circle at 70% 70%, var(--accent) 0 60%, transparent 61%)}
+    .c2{bottom:-40px; right:-40px; background:radial-gradient(circle at 30% 30%, var(--accent-2) 0 60%, transparent 61%)}
+
+    header{
+      display:flex; align-items:center; gap:16px; justify-content:space-between;
+      border-bottom:4px dashed #e8eef2; padding-bottom:18px; margin-bottom:20px;
+    }
+
+    .title{
+      display:flex; align-items:center; gap:16px;
+    }
+
+    .logo{
+      width:72px; height:72px; border-radius:50%;
+      display:grid; place-items:center; font-size:36px;
+      background: conic-gradient(from 180deg at 50% 50%, var(--accent) 0 25%, var(--accent-2) 0 50%, var(--accent-3) 0 75%, var(--accent-4) 0 100%);
+      color:white; box-shadow: inset 0 0 0 6px rgba(255,255,255,.6);
+    }
+
+    h1{font-size: clamp(28px, 4.2vw, 44px); margin:0 0 4px; letter-spacing:.5px}
+    .subtitle{margin:0; font-size: clamp(14px, 2.2vw, 18px); opacity:.8}
+
+    .meta{ text-align:right; font-size:14px; opacity:.8}
+    .meta input{border:none; border-bottom:2px solid #d4e7db; padding:2px 6px; outline:none; background:#f8fcfa; border-radius:6px}
+
+    .rules{
+      display:grid; grid-template-columns:repeat(2, 1fr); gap:18px; margin-top:12px;
+    }
+
+    .rule{
+      display:flex; gap:14px; align-items:flex-start; padding:16px; border-radius:20px; background:#f8fcfa; border:2px solid #e4f2ea;
+      box-shadow:0 4px 12px rgba(16,42,67,.06);
+    }
+
+    .badge{
+      flex:0 0 48px; height:48px; width:48px; border-radius:14px; display:grid; place-items:center; font-size:24px; color:white; font-weight:700;
+      background:var(--accent);
+    }
+    .rule:nth-child(2n) .badge{ background:var(--accent-2)}
+    .rule:nth-child(3n) .badge{ background:var(--accent-3)}
+    .rule:nth-child(5n) .badge{ background:var(--accent-4)}
+
+    .rule h3{margin:0 0 6px; font-size:20px}
+    .rule p{margin:0; line-height:1.35; font-size:16px}
+
+    .tip{margin-top:16px; padding:14px 16px; border-left:6px solid var(--accent-2); background:#eef7ff; border-radius:12px}
+
+    footer{
+      margin-top:22px; border-top:4px dashed #e8eef2; padding-top:14px; display:flex; align-items:center; justify-content:space-between; gap:12px;
+    }
+    .pledge{font-weight:700}
+    .sign{
+      display:flex; gap:10px; align-items:center; font-size:14px;
+    }
+    .line{flex:1; border-bottom:2px dotted #c7d7e2; height:22px}
+
+    /* Print styles (A4 portrait) */
+    @media print{
+      body{background:white; padding:0}
+      .poster{width:210mm; height:297mm; box-shadow:none; border:0; border-radius:0}
+      .corner{display:none}
+      .rule{break-inside:avoid}
+      a#printBtn{display:none}
+    }
+
+    /* Small screens */
+    @media (max-width: 640px){
+      .rules{grid-template-columns:1fr}
+      .meta{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="poster" role="document" aria-label="Classroom Cleanliness Poster">
+    <div class="corner c1"></div>
+    <div class="corner c2"></div>
+
+    <header>
+      <div class="title">
+        <div class="logo" aria-hidden="true">🧹</div>
+        <div>
+          <h1>Keep Our Classroom Clean!</h1>
+          <p class="subtitle">Small habits every day make a big difference.</p>
+        </div>
+      </div>
+      <div class="meta">
+        <div>School: <input placeholder="Your School Name" aria-label="School name"></div>
+        <div>Class/Section: <input placeholder="e.g., Grade 7 - A" aria-label="Class and section"></div>
+        <div>Date: <input type="date" aria-label="Date"></div>
+      </div>
+    </header>
+
+    <section class="rules" aria-label="Cleanliness Rules">
+      <article class="rule">
+        <div class="badge" title="Rule 1">1</div>
+        <div>
+          <h3>Use the bins</h3>
+          <p>Throw paper, snack wrappers, and other waste only in the dustbins. No littering—ever!</p>
+        </div>
+      </article>
+
+      <article class="rule">
+        <div class="badge" title="Rule 2">2</div>
+        <div>
+          <h3>Keep desks tidy</h3>
+          <p>Arrange books and stationery neatly. Clear your desk before you leave.</p>
+        </div>
+      </article>
+
+      <article class="rule">
+        <div class="badge" title="Rule 3">3</div>
+        <div>
+          <h3>No food during class</h3>
+          <p>Eat only during breaks (if allowed). Spills attract pests and create stains.</p>
+        </div>
+      </article>
+
+      <article class="rule">
+        <div class="badge" title="Rule 4">4</div>
+        <div>
+          <h3>Board & markers</h3>
+          <p>Erase the board fully and cap markers after use. Leave it ready for the next class.</p>
+        </div>
+      </article>
+
+      <article class="rule">
+        <div class="badge" title="Rule 5">5</div>
+        <div>
+          <h3>Chairs in, bags down</h3>
+          <p>Push in chairs and keep bags off walkways to prevent trips and clutter.</p>
+        </div>
+      </article>
+
+      <article class="rule">
+        <div class="badge" title="Rule 6">6</div>
+        <div>
+          <h3>Team clean-up</h3>
+          <p>Follow the duty roster. A 2‑minute sweep and surface wipe keeps the room fresh.</p>
+        </div>
+      </article>
+
+      <article class="rule">
+        <div class="badge" title="Rule 7">7</div>
+        <div>
+          <h3>Handle resources with care</h3>
+          <p>Return books, charts, and lab items to their places. Report spills immediately.</p>
+        </div>
+      </article>
+
+      <article class="rule">
+        <div class="badge" title="Rule 8">8</div>
+        <div>
+          <h3>Fresh air matters</h3>
+          <p>Open windows between periods when possible. Close them before leaving.</p>
+        </div>
+      </article>
+    </section>
+
+    <div class="tip" role="note">
+      <strong>Quick Tip:</strong> The classroom is our shared space—if you see a mess, take a moment to fix it! 🌟
+    </div>
+
+    <footer>
+      <div class="pledge">We promise to keep our classroom clean and safe.</div>
+      <div class="sign" aria-label="Signature line">
+        <span>Class Monitor</span>
+        <span class="line"></span>
+        <span>Teacher</span>
+        <span class="line"></span>
+      </div>
+    </footer>
+  </div>
+
+  <a id="printBtn" href="#" onclick="window.print()" style="margin-top:18px; text-decoration:none; background:#102a43; color:white; padding:10px 16px; border-radius:12px; box-shadow:0 6px 16px rgba(16,42,67,.18);">Print Poster</a>
+</body>
+</html>

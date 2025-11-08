@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Personal Web Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f8fc;
+            margin: 0;
+            padding: 20px;
+        }
+        header, section, footer {
+            margin-bottom: 30px;
+        }
+        h1, h2 {
+            color: #2c3e50;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            background-color: #fff;
+        }
+        table, th, td {
+            border: 1px solid #ccc;
+        }
+        th, td {
+            padding: 12px;
+            text-align: center;
+        }
+        form {
+            background-color: #ffffff;
+            padding: 20px;
+            border: 1px solid #ddd;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+        }
+        input[type="submit"] {
+            width: auto;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Welcome to My Personal Web Page</h1>
+    </header>
+
+    <section>
+        <h2>About Me</h2>
+        <p><strong>Name:</strong> John Doe</p>
+        <p><strong>Age:</strong> 20</p>
+        <p><strong>Profession:</strong> Student</p>
+    </section>
+
+    <section>
+        <h2>My Hobbies</h2>
+        <ul>
+            <li>Reading science fiction</li>
+            <li>Playing guitar</li>
+            <li>Photography</li>
+            <li>Swimming</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Weekly Schedule</h2>
+        <table>
+            <tr>
+                <th>Day</th>
+                <th>Morning</th>
+                <th>Afternoon</th>
+                <th>Evening</th>
+            </tr>
+            <tr>
+                <td>Monday</td>
+                <td>Classes</td>
+                <td>Study</td>
+                <td>Guitar Practice</td>
+            </tr>
+            <tr>
+                <td>Tuesday</td>
+                <td>Gym</td>
+                <td>Classes</td>
+                <td>Reading</td>
+            </tr>
+            <tr>
+                <td>Wednesday</td>
+                <td>Classes</td>
+                <td>Project Work</td>
+                <td>Swimming</td>
+            </tr>
+            <tr>
+                <td>Thursday</td>
+                <td>Reading</td>
+                <td>Classes</td>
+                <td>Photography</td>
+            </tr>
+            <tr>
+                <td>Friday</td>
+                <td>Classes</td>
+                <td>Group Study</td>
+                <td>Free Time</td>
+            </tr>
+            <tr>
+                <td>Saturday</td>
+                <td>Hiking</td>
+                <td>Rest</td>
+                <td>Movie Night</td>
+            </tr>
+            <tr>
+                <td>Sunday</td>
+                <td>Relax</td>
+                <td>Family Time</td>
+                <td>Prepare for Week</td>
+            </tr>
+        </table>
+    </section>
+
+    <section>
+        <h2>Contact Me</h2>
+        <form>
+            <label for="name">Your Name:</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">Your Email:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="message">Your Message:</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+
+            <input type="submit" value="Send Message">
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 John Doe. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
